@@ -5,7 +5,7 @@ A Level 2 (NitrOS-9) Basic09 development environment built from the original Mic
 - **Design and roadmap:** `docs/ARCHITECTURE.md`. It records what each phase (P0–P7) did and what was found.
 - **Reference specs:** `docs/PROTOCOL.md` (the editor/runtime protocol), `docs/FARMEM.md` and `docs/FARARRAYS.md`.
 - **Upstreaming plan** (two PRs, languages then recipes; agreed 2026-10-25): "Upstreaming to NitrOS-9" in `docs/ARCHITECTURE.md`.
-- **Proposals and decisions not built yet:** see "Risks and open questions" and the naming plan under "Name" in `docs/ARCHITECTURE.md`. They cover the cold-command overlay, the automatic workspace size, `runb-l2`, and the multi-language editor as a separate project. Native `GLOBAL` variables (after the first release): `docs/GLOBAL.md`.
+- **Proposals and decisions not built yet:** see "Risks and open questions" and the naming plan under "Name" in `docs/ARCHITECTURE.md`. They cover the cold-command overlay, the automatic workspace size, `runb-l2`, the multi-language editor as a separate project, and an AI assistant over Wi-Fi (parked until the Wi-Fi is reworked). Native `GLOBAL` variables (after the first release): `docs/GLOBAL.md`.
 - **Repository:** https://github.com/jfed6000/basic09-l2. Besides `main`: `p5.6` (merged) and `mouse-wip` (the first mouse attempt, superseded by P5.7); the separate compiler was built on the local branch `separate_compiler`, merged 2026-10-20.
 
 ## Ground rules
