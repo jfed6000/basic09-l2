@@ -22,7 +22,7 @@ dest=$lang/wildbits/basic09-l2
 SRC="b09defs b09type binder.asm build-modular-basic09.py cnvio.asm comand.asm
      compil.asm defs editor exprsn.asm jmpdefs linkage mem MICROWARE.md
      overlay.asm pack stmts.asm"
-EXAMPLES="demo.b09 fardemo.b09"
+EXAMPLES="demo.b09 fardemo.b09 stars.b09"
 
 cd "$top"
 paths="upstream/languages $(for f in $SRC; do echo src/$f; done) os9/basic09-l2

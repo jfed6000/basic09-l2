@@ -63,12 +63,12 @@ The new features stay out of the language where they can. DEFUSE and USE are han
 
 ## 1.4 Starting basic09-l2
 
-basic09-l2 is on the basic09-l2 disk images: `l2_basic09-l2jr2.dsk` for the Jr2 and `l2_basic09-l2k2.dsk` for the K2. Its programs are in `/dd/CMDS`, the help file in `/dd/SYS`, and the example programs in `/dd/L2B09`.
+basic09-l2 is on the basic09-l2 disk images: `l2_basic09-l2jr2.dsk` for the Jr2 and `l2_basic09-l2k2.dsk` for the K2. Its programs are in `/dd/CMDS`, the help file in `/dd/SYS`, and its example programs in `/dd/BASIC09`, with the stock Basic09 samples.
 
 To edit a program, give its file name:
 
 ```
-OS9: chd /dd/L2B09
+OS9: chd /dd/BASIC09
 OS9: basic09-l2 stars.b09
 ```
 

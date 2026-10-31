@@ -10,7 +10,8 @@ include ../l2/makefile
 # After the stock image is built: basic09-l2's modules go to CMDS (the
 # stock inkey and syscall are replaced, and runb-l2 replaces RunB as
 # CMDS/runb), the help file to SYS, and
-# examples/ to /dd/L2B09.
+# examples/ to /dd/BASIC09, beside the stock samples (one Basic09
+# directory; a subdirectory may come later).
 # toolshed's os9 copy can fail with exit status 0, so the result is
 # checked with os9 dir.
 .PHONY: b09l2 b09l2-mods
@@ -28,10 +29,10 @@ b09l2: libs $(DSKIMAGE) b09l2-mods
 	cmp -s $(B09L2BUILD)/runb-l2 $(B09L2BUILD)/runb.check || \
 	    { echo "$(DSKIMAGE): CMDS/runb is not runb-l2" >&2; exit 1; }
 	os9 copy -r $(B09L2BUILD)/basic09-l2.hlp $(DSKIMAGE),SYS/basic09-l2.hlp
-	os9 dir $(DSKIMAGE),L2B09 >/dev/null 2>&1 || os9 makdir $(DSKIMAGE),L2B09
+	os9 dir $(DSKIMAGE),BASIC09 >/dev/null 2>&1 || os9 makdir $(DSKIMAGE),BASIC09
 	for f in $(B09L2DIR)/examples/*; do \
 	    case $$f in *.b09) l=-l ;; *) l= ;; esac; \
-	    os9 copy $$l -r $$f $(DSKIMAGE),L2B09/$$(basename $$f) || exit 1; done
+	    os9 copy $$l -r $$f $(DSKIMAGE),BASIC09/$$(basename $$f) || exit 1; done
 	for f in $(B09L2DIR)/examples/*.bin; do [ -f $$f ] || continue; \
 	    os9 copy -r $$f $(DSKIMAGE),SYS/BACKGROUNDS/$$(basename $$f) || exit 1; done
 	for m in $(B09L2MODS); do \
