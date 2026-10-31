@@ -356,7 +356,7 @@ The first release (2026-10-25, `build/release/basic09-l2-2026-10-25.zip`) goes i
 - **Home:** jfed6000/basic09-l2 stays the working repository for now (tests, docs, tools). The languages copy is an export, never edited by hand. Moving development upstream comes later.
 - **A fork, stated plainly:** basic09-l2 is its own product, forked from `nitros9-languages/basic09/microware` on 2026-10-20. It does not change the original Basic09 or RunB in any way; `basic09/microware` stays the authoritative source of those (the languages README's "no competing sources" rule). The PR and the README say so.
 - **Place: `nitros9-languages/wildbits/basic09-l2`.** Wildbits only: it keeps the PR away from the CoCo side, and a CoCo 3 port is doubtful (its 6809 is about 10 times slower). The module names stay `l2b09*`.
-- **RunB:** runb-l2 replaces `runb` on the Level 2 Wildbits images, and `wildbits.mak`'s `RUNB_SHA256` pin moves to runb-l2.
+- **RunB:** runb-l2 replaces `runb` on the Level 2 Wildbits images, and `wildbits.mak`'s `RUNB_SHA256` pin moves to runb-l2 (confirmed 2026-10-31: the pin is how nitros9 states exactly which RunB its images ship, and a runb-l2 change will need a one-line hash update in nitros9).
 
 **Layout in nitros9-languages:**
 - `wildbits/Makefile`: recurses into each directory (only `basic09-l2` for now); the top-level `Makefile` adds `wildbits` to `dirs`.
