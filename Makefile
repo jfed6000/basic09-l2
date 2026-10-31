@@ -15,6 +15,9 @@ MAINDIR    ?= $(HOME)/projects/wild/main
 MAINSRC     = $(CURDIR)/build/main/src
 NITROS9DIR ?= $(MAINSRC)/nitros9
 MAME       ?= $(HOME)/projects/wild/mame/mame
+# The toolchain (lwasm, os9, cmoc and cmoc_os9); the mega recipes' forth09
+# needs its cmoc
+COCO_SHELF ?= $(HOME)/projects/coco-shelf
 BASEIMG    ?= $(CURDIR)/build/main/l2_wildbitsjr2.dsk
 export NITROS9DIR MAME BASEIMG
 
@@ -311,7 +314,8 @@ $(BUILD)/l2b09_%.dsk: $(CURDIR)/$(BUILD)/main/l2_wildbits%.dsk $(TOOLS) $(L2B09)
 MAINRCP   = $(MAINSRC)/nitros9/recipes/wildbits
 MAINHEADS = $(MAINSRC)/nitros9.head $(MAINSRC)/nitros9-languages.head $(MAINSRC)/nitros9-apps.head
 MAINMAKE  = $(MAKE) NITROS9DIR=$(MAINSRC)/nitros9 LANGUAGES=$(MAINSRC)/nitros9-languages \
-            NITROS9_APPS_DIR=$(MAINSRC)/nitros9-apps B09L2DIR=$(CURDIR)
+            NITROS9_APPS_DIR=$(MAINSRC)/nitros9-apps B09L2DIR=$(CURDIR) \
+            COCO_SHELF=$(COCO_SHELF)
 .PHONY: main mainsrc
 main: k2main jr2main
 mainsrc:
