@@ -360,7 +360,7 @@ The first release (2026-10-25, `build/release/basic09-l2-2026-10-25.zip`) goes i
 
 **Layout in nitros9-languages:**
 - `wildbits/Makefile`: recurses into each directory (only `basic09-l2` for now); the top-level `Makefile` adds `wildbits` to `dirs`.
-- `wildbits/basic09-l2/`: `Makefile`, `README.md`, `src/` (the fork and `build-modular-basic09.py`, `MICROWARE.md`), `editor/` (today's `os9/basic09-l2`, with `kwtab.asm` committed), `help/` (`l2b09help.asm`, the pages, `mkhelp.py`), `modules/farmem.asm`, `examples/` (`demo.b09`, `fardemo.b09`, and `stars.b09` since 2026-10-31). `inkey` and `syscall` are not copied: ours are identical to `basic09/`'s.
+- `wildbits/basic09-l2/`: `Makefile`, `README.md`, `src/` (the fork and `build-modular-basic09.py`, `MICROWARE.md`), `editor/` (today's `os9/basic09-l2`, with `kwtab.asm` committed), `help/` (`l2b09help.asm`, the pages, `mkhelp.py`), `modules/farmem.asm`, `examples/` (`demo.b09`, `fardemo.b09`). `inkey` and `syscall` are not copied: ours are identical to `basic09/`'s.
 - Left in the jfed repository: the MAME tests and harness, `l2b09ctl`, `b09prof.py`, `edmodel.py`, `keys.py`, most of `docs/`.
 
 **`wildbits/basic09-l2/Makefile`:** like `basic09/Makefile`. It includes `$(NITROS9DIR)/rules.mak` and has one target per module, built in place (`l2b09run`, `l2b09cc`, `l2b09ovl`, `runb-l2`, `basic09-l2`, `l2b09help`, `farmem`, `basic09-l2.hlp`), so a recipe can `$(MAKE) -C $(LANGUAGES)/wildbits/basic09-l2 <module>`. The editor and help browser use their own assembler line (no `--6309`, no `undefextern`; `rules.mak`'s `AS` has both). The help file comes from `mkhelp.py --errmsg $(NITROS9DIR)/level1/sys/errmsg`. The 24,576-byte warning stays. `all` and `clean`; no disk image (that is the recipes' job).

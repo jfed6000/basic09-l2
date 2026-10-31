@@ -48,7 +48,7 @@ The editor and `l2b09run` need the pipe modules (`pipeman`, `piper`,
 - `help/`: the help browser, the help pages and `mkhelp.py`, which builds
   the help file and checks that every Basic09 keyword and error has a page.
 - `modules/`: `farmem`.
-- `examples/`: `demo.b09`, `fardemo.b09` (FAR arrays) and `stars.b09` (the User's Manual's example).
+- `examples/`: `demo.b09` and `fardemo.b09` (FAR arrays).
 
 ## Building
 
