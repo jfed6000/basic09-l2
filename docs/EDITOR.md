@@ -121,7 +121,7 @@ Both drivers send a character. The modifier and arrow state comes from `SS.KySns
 | Alt+letter | the letter with ALT | letter+`$40` with ALT |
 | Alt+← / Alt+→ | switch terminal | same |
 
-`keys.asm` folds all of this into one set of editor key codes (`EK.*`). F3–F8 work on the K2 only, until `keydrv_ps2` sends them. That driver change is the user's call, and every F-key command has a Ctrl or menu equivalent.
+`keys.asm` folds all of this into one set of editor key codes (`EK.*`). `keydrv_ps2` sends F1–F8 like the K2 since nitros9 51ba29c6 (`wb/ps2-keyboard`, merged 2026-10-26); older images get F1 and F2 only. Every F-key command also has a Ctrl or menu equivalent.
 
 ## Screen
 
