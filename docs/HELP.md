@@ -75,7 +75,7 @@ Big-endian, as the 6809 reads it.
 
 ## Installing
 
-`make` builds `build/l2b09help` and `build/basic09-l2.hlp`. `k2img`/`jr2img` and the recipe (`make main`) put `l2b09help` in `CMDS` and the help file in `SYS`.
+`make` builds `build/l2b09help` and `build/basic09-l2.hlp`. `k2img`/`jr2img` and the stock Level 2 images (`wildbits.mak`, since nitros9 a9338073) put `l2b09help` in `CMDS` and the help file in `SYS`.
 
 ## Notes
 

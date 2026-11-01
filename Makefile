@@ -84,6 +84,15 @@ $(BUILD)/l2b09cc: $(DEPS) | $(BUILD)
 $(BUILD)/runb-l2: $(DEPS) | $(BUILD)
 	$(PYTHON) $(SCRIPT) runb $@ -DCOMMUNITY=1 -DLevel=2
 
+# Stock RunB (nitros9-languages basic09/runb_6809, with the hash Level 1
+# images pin): the image's runb is runb-l2 since nitros9 a9338073, so p1 and
+# p4 install this one as CMDS/runb
+STOCKRUNB_SHA256 = 20ff5a997ec0e55f6aec1e37d92be49062d6c35a66e4b5404d9e680fc0783bbb
+$(BUILD)/runb-stock: $(MAINSRC)/nitros9-languages.head | $(BUILD)
+	$(MAKE) -C $(MAINSRC)/nitros9-languages/basic09 NITROS9DIR=$(MAINSRC)/nitros9 runb_6809
+	cp $(MAINSRC)/nitros9-languages/basic09/runb_6809 $@
+	@printf '%s  %s\n' $(STOCKRUNB_SHA256) $@ | shasum -a 256 -c -
+
 # Cold commands (PACK) that l2b09run loads when they are typed
 $(BUILD)/l2b09ovl: $(SRCDIR)/overlay.asm $(DEPS) | $(BUILD)
 	cd $(BUILD) && $(AS) $(AFLAGS) -DCOMMUNITY=1 -DLevel=2 --includedir=$(CURDIR)/$(SRCDIR) $(CURDIR)/$< -o$(CURDIR)/$@
@@ -125,7 +134,7 @@ $(BUILD)/pipeman $(BUILD)/piper $(BUILD)/pipe: $(BUILD)/%: $(NITROS9DIR)/level1/
 	cd $(BUILD) && $(PLATAS) $< -o$(CURDIR)/$@
 
 # P1: compile with stock basic09 from a script, run the packed module with runb
-p1test: pipes $(BASEIMG)
+p1test: pipes $(BUILD)/runb-stock $(BASEIMG)
 	tools/emu-wildbits.sh test/p1
 
 p2test: l2b09 pipes $(BASEIMG)
@@ -134,7 +143,7 @@ p2test: l2b09 pipes $(BASEIMG)
 p3test: l2b09 tools pipes $(BASEIMG)
 	tools/emu-wildbits.sh test/p3
 
-p4test: l2b09 subs $(BASEIMG)
+p4test: l2b09 subs $(BUILD)/runb-stock $(BASEIMG)
 	tools/emu-wildbits.sh test/p4
 
 p5atest: tools $(BASEIMG)
@@ -274,11 +283,12 @@ p8etest: l2b09 tools pipes $(BASEIMG)
 loadtime: l2b09 $(BASEIMG)
 	tools/emu-wildbits.sh test/loadtime
 
-# SD card images for trying the editor on a Wildbits K2 or Jr2: the stock
-# image with the pipe modules added to OS9Boot, basic09-l2, l2b09run,
-# l2b09help and the subroutine modules in CMDS, runb-l2 as CMDS/runb, the
-# help file in SYS, and
-# examples/ in /dd/l2b09
+# SD card images for trying this tree's build on a Wildbits K2 or Jr2: the
+# stock image (which has the released basic09-l2 since nitros9 a9338073)
+# with this build's basic09-l2, l2b09run, l2b09help and the subroutine
+# modules in CMDS, runb-l2 as CMDS/runb, the help file in SYS, and
+# examples/ in /dd/BASIC09 (the pipe modules are added to OS9Boot only for
+# an older image without them)
 K2IMG  = $(BUILD)/l2b09_k2.dsk
 JR2IMG = $(BUILD)/l2b09_jr2.dsk
 k2img: $(K2IMG)
@@ -296,25 +306,24 @@ $(BUILD)/l2b09_%.dsk: $(CURDIR)/$(BUILD)/main/l2_wildbits%.dsk $(TOOLS) $(L2B09)
 	os9 copy -r $(BUILD)/runb-l2 $@.tmp,CMDS/runb
 	os9 attr -q -e -pe -r -pr $@.tmp,CMDS/runb
 	os9 copy -r $(BUILD)/basic09-l2.hlp $@.tmp,SYS/basic09-l2.hlp
-	os9 makdir $@.tmp,L2B09
+	os9 dir $@.tmp,BASIC09 >/dev/null 2>&1 || os9 makdir $@.tmp,BASIC09
 	for f in examples/*; do case $$f in *.b09) l=-l ;; *) l= ;; esac; \
-	    os9 copy $$l -r $$f $@.tmp,L2B09/$$(basename $$f) || exit 1; done
+	    os9 copy $$l -r $$f $@.tmp,BASIC09/$$(basename $$f) || exit 1; done
 	for f in examples/*.bin; do [ -f $$f ] || continue; \
 	    os9 copy -r $$f $@.tmp,SYS/BACKGROUNDS/$$(basename $$f) || exit 1; done
 	mv $@.tmp $@
 
 # Disk images for the new (Longview) core, built in the copy of the main
 # repos (recipes/README.md):
-#   k2main, jr2main   build/main/l2_wildbits{k2,jr2}.dsk (the stock image;
-#                     the jr2 one is the tests' BASEIMG) and
-#                     l2_basic09-l2{k2,jr2}.dsk (basic09-l2 added by the
-#                     recipe in recipes/wildbits/basic09-l2)
+#   k2main, jr2main   build/main/l2_wildbits{k2,jr2}.dsk, the stock l2
+#                     image, which has basic09-l2 since nitros9 a9338073
+#                     (the jr2 one is the tests' BASEIMG)
 #   main              both
 # The stock image is rebuilt when a clone's HEAD changes.
 MAINRCP   = $(MAINSRC)/nitros9/recipes/wildbits
 MAINHEADS = $(MAINSRC)/nitros9.head $(MAINSRC)/nitros9-languages.head $(MAINSRC)/nitros9-apps.head
 MAINMAKE  = $(MAKE) NITROS9DIR=$(MAINSRC)/nitros9 LANGUAGES=$(MAINSRC)/nitros9-languages \
-            NITROS9_APPS_DIR=$(MAINSRC)/nitros9-apps B09L2DIR=$(CURDIR) \
+            NITROS9_APPS_DIR=$(MAINSRC)/nitros9-apps \
             COCO_SHELF=$(COCO_SHELF)
 .PHONY: main mainsrc
 main: k2main jr2main
@@ -324,10 +333,6 @@ $(CURDIR)/$(BUILD)/main/l2_wildbits%.dsk: $(MAINHEADS)
 	$(MAINMAKE) -C $(MAINRCP)/l2 PLATFORM=$*
 	cp $(MAINRCP)/l2/l2_wildbits$*.dsk $@
 k2main jr2main: %main: mainsrc $(CURDIR)/$(BUILD)/main/l2_wildbits%.dsk
-	mkdir -p $(MAINRCP)/basic09-l2
-	cp -p recipes/wildbits/basic09-l2/makefile recipes/wildbits/basic09-l2/recipe.mak $(MAINRCP)/basic09-l2/
-	$(MAINMAKE) -C $(MAINRCP)/basic09-l2 PLATFORM=$*
-	cp $(MAINRCP)/basic09-l2/l2_basic09-l2$*.dsk $(BUILD)/main/
 
 # nitros9-languages/wildbits/basic09-l2 (docs/ARCHITECTURE.md, "Upstreaming
 # to NitrOS-9"): export into a copy of the languages tree from build/main/src,

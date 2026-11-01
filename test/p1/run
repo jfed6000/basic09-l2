@@ -1,6 +1,7 @@
 * l2basic09 P1: drive stock basic09 from scripts, run packed modules with runb
-* stock basic09 and runb are the image's own (/dd/CMDS), the reference
-* programs since the fork of the source (src/MICROWARE.md)
+* stock basic09 is the image's own (/dd/CMDS); stock runb (runb_6809) is
+* installed by the modules file, since the image's runb is runb-l2; these are
+* the reference programs since the fork of the source (src/MICROWARE.md)
 -x
 chd /dd/l2b09
 echo == compile: basic09 driven by p1.cmds
