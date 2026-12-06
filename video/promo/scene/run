@@ -1,0 +1,6 @@
+* the promo's footage (video/promo/record.sh): the editor on stars.b09,
+* then an interactive shell on the screen for the rest (lua types it)
+-x
+chd /dd/l2b09
+/dd/cmds/basic09-l2 stars.b09 </term >/term
+/dd/cmds/shell <>>>/term

@@ -1,0 +1,155 @@
+-- The promo's footage (video/promo/record.sh), in the order of the video's
+-- chapters: the editor and its menus, a Make that finds a typo, the fix and
+-- a run, the debugger, Pack and the packed module run from the shell, far
+-- arrays (fardemo, from /dd/BASIC09), and the help. Each part is recorded
+-- to its own AVI in MAME's snapshot directory (promo-<n>-<name>.avi), from
+-- just before it starts to just after it ends; cut.sh picks the seconds.
+local ports = manager.machine.ioport.ports
+local function key(name)
+    for _, p in pairs(ports) do if p.fields[name] then return p.fields[name] end end
+    print("promo: no key " .. name)
+end
+-- the key that types ch (unshifted), found by its field name "<ch>  <shifted>"
+local function keyfor(ch)
+    for _, p in pairs(ports) do
+        for name, f in pairs(p.fields) do
+            if name:sub(1, 3) == ch .. "  " then return f end
+        end
+    end
+    print("promo: no key for " .. ch)
+end
+local function field(tag) for _, f in pairs(ports[tag].fields) do return f end end
+local fx, fy = field(":MOUSEX"), field(":MOUSEY")
+local fb = ports[":MOUSE_BUTTONS"].fields["Left Button"]
+local ctrl, esc, ret = key("Ctrl"), key("Escape"), key("Return")
+local space, bksp, right = key("Space"), key("Backspace"), key("Right")
+local video = manager.machine.video
+local steps = {}
+local cx, cy = 30000, 30000
+local frame = 0
+local function add(f) steps[#steps + 1] = f end
+local function wait(n) for _ = 1, n do add(function() end) end end
+local function secs(s) wait(math.floor(s * 60)) end
+local function hold(f, v) add(function() f:set_value(v) end); wait(6) end
+local function tap(f) hold(f, 1); hold(f, 0) end
+local function ctl(ch) hold(ctrl, 1); tap(keyfor(ch)); hold(ctrl, 0) end
+-- typing at about 8 keys a second, as a person would on camera
+local function type(s)
+    for ch in s:gmatch(".") do
+        if ch == " " then tap(space) else tap(keyfor(ch)) end
+    end
+end
+local function line(s) type(s); tap(ret) end
+local function moveto(px, py)
+    while cx ~= px or cy ~= py do
+        cx = cx + math.max(-60, math.min(60, px - cx))
+        cy = cy + math.max(-60, math.min(60, py - cy))
+        local nx, ny = cx, cy
+        add(function() fx:set_value(nx); fy:set_value(ny) end); wait(2)
+    end
+end
+-- the mouse is relative: park it at the top left (the pointer stops at the
+-- edge), then move to text column c, screen row r
+local function over(c, r)
+    local hx, hy = cx - 1000, cy - 1000
+    moveto(hx, hy)
+    moveto(hx + c * 8 + 4, hy + r * 16 + 8)
+    wait(10)
+end
+local function button(v) add(function() fb:set_value(v) end); wait(10) end
+local function click(c, r) over(c, r); button(1); button(0); wait(10) end
+local part = 0
+local function rec(name)
+    part = part + 1
+    local file = string.format("promo-%d-%s.avi", part, name)
+    add(function()
+        local ok, err = pcall(function() video:begin_recording(file, "avi") end)
+        print(string.format("promo: rec %s at frame %d%s", file, frame, ok and "" or (" FAILED " .. tostring(err))))
+    end)
+end
+local function stop()
+    add(function() video:end_recording(); print("promo: stop at frame " .. frame) end)
+end
+
+secs(50)                        -- the editor is up by then
+add(function() fx:set_value(cx); fy:set_value(cy) end); wait(5)
+
+-- 1. the editor: the text in colour, then a walk through the menus
+rec("editor")
+secs(2)
+over(40, 12); secs(1)
+click(2, 0); secs(1.2)          -- File
+for _ = 1, 7 do tap(right); secs(1) end   -- Edit ... Help
+tap(esc); secs(1)
+stop()
+
+-- 2. a typo, Make (^B), the error in the message window
+click(20, 8)                    -- past the end of line 7, NEXT row
+rec("make")
+secs(1)
+type(" q")
+secs(0.5)
+ctl("b")
+secs(40)
+over(60, 25); secs(2)
+stop()
+
+-- 3. fix it and Run (^R): the stars, then Press any key
+rec("run")
+click(22, 8); secs(0.5)         -- the end of line 7 again
+tap(bksp); tap(bksp); secs(0.5)
+ctl("r")
+secs(45)
+tap(space); secs(3)
+stop()
+
+-- 4. the debugger: a breakpoint, two watches, run to it, continue
+rec("debug")
+click(4, 19); secs(0.5)         -- on "count" in line 18
+ctl("t"); secs(1)               -- breakpoint
+ctl("w"); secs(1); tap(ret); secs(1)   -- watch count
+click(3, 14); secs(0.5)         -- on "s" in line 13
+ctl("w"); secs(1); tap(ret); secs(1)   -- watch s
+ctl("r"); secs(15)              -- stops at the breakpoint
+ctl("r"); secs(6)
+ctl("r"); secs(6)
+over(60, 25); secs(2)
+stop()
+ctl("p"); secs(3)               -- program reset
+
+-- 5. Pack (Compile, Pack module), save, quit, run it from the shell
+rec("pack")
+click(28, 0); secs(1)           -- Compile
+tap(keyfor("k")); secs(1.5)     -- Pack module...
+tap(ret); secs(30)
+ctl("s"); secs(2)
+ctl("q"); secs(6)
+line("load stars"); secs(2)
+line("stars"); secs(12)
+stop()
+
+-- 6. far arrays: the released fardemo, from /dd/BASIC09
+rec("far")
+line("chd /dd/basic09"); secs(1)
+line("basic09-l2 fardemo.b09"); secs(40)
+ctl("r")
+secs(150)
+stop()
+tap(space); secs(3)
+
+-- 7. the help: Help, Topic at cursor on FAR, then a search
+rec("help")
+click(17, 5); secs(0.5)         -- on FAR in line 4
+click(52, 0); secs(1)           -- Help
+tap(keyfor("t")); secs(6)       -- Topic at cursor
+type("arr"); secs(4)            -- a search
+tap(esc); secs(1)
+tap(esc); secs(2)
+stop()
+ctl("q"); secs(3)
+
+add(function() print("promo: input done at frame " .. frame) end)
+promo_sub = emu.add_machine_frame_notifier(function()
+    frame = frame + 1
+    if steps[frame] then steps[frame]() end
+end)

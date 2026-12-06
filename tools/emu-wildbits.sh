@@ -21,7 +21,8 @@
 # run.out/run.err (stdout/stderr of the script), fetched files, and mame.log
 # (which ends with the emulator's text-screen snapshot).
 #
-# Environment overrides: MAME, BASEIMG, EMU_SECONDS (emulated seconds).
+# Environment overrides: MAME, BASEIMG, EMU_SECONDS (emulated seconds),
+# EMU_MAMEARGS (more MAME options, e.g. -aviwrite for video/promo).
 # The defaults are the Wildbits MAME and the stock Jr2 image that
 # "make jr2main" builds from the NitrOS-9 main repos (recipes/README.md).
 
@@ -89,7 +90,7 @@ start=$(date +%s.%N)
 # SDL's dummy drivers keep MAME off the desktop, so it takes no focus
 SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy "$MAME" wbjr2 -video none -sound none -nothrottle -skip_gameinfo \
     -keyboardprovider none -mouseprovider none -joystickprovider none -lightgunprovider none \
-    -seconds_to_run "$EMU_SECONDS" -hard "$img" "${lua[@]}" > "$out/mame.log" 2>&1 || true
+    -seconds_to_run "$EMU_SECONDS" -hard "$img" "${lua[@]}" ${EMU_MAMEARGS:-} > "$out/mame.log" 2>&1 || true
 end=$(date +%s.%N)
 
 for f in run.out run.err $( [ -f "$tdir/fetch" ] && cat "$tdir/fetch" ); do
