@@ -1,0 +1,33 @@
+<section id="t3-make" data-transition="fade" style="background:#F3F0E8;color:#16222D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:28px;color:#1A6878;letter-spacing:2px">3 · EDITOR, COMPILER AND RUNTIME</p>
+<h2 style="font-size:72px;font-weight:600;line-height:1.15;color:#16222D">What Make (^B) does</h2>
+</div>
+<div style="display:grid;grid-template-columns:350px 88px 350px 88px 350px 88px 350px;align-items:center">
+<div style="display:flex;flex-direction:column;gap:12px;background:#FBFAF6;border:2px solid #16222D;border-radius:12px;padding:28px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:28px;color:#1A6878">1</p>
+<h3 style="font-size:36px;font-weight:600;color:#16222D">Compare</h3>
+<p style="font-size:26px;line-height:1.4;color:#4A5866">Each procedure’s text has a signature; only changed ones go</p>
+</div>
+<div style="display:flex;justify-content:center"><x-shape kind="arrow-right" style="width:56px;height:28px;background:#1A6878"></x-shape></div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#FBFAF6;border:2px solid #16222D;border-radius:12px;padding:28px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:28px;color:#1A6878">2</p>
+<h3 style="font-size:36px;font-weight:600;color:#16222D">Send</h3>
+<p style="font-size:26px;line-height:1.4;color:#4A5866">The changed procedures go to l2b09run in one load</p>
+</div>
+<div style="display:flex;justify-content:center"><x-shape kind="arrow-right" style="width:56px;height:28px;background:#1A6878"></x-shape></div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#FBFAF6;border:2px solid #16222D;border-radius:12px;padding:28px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:28px;color:#1A6878">3</p>
+<h3 style="font-size:36px;font-weight:600;color:#16222D">Compile</h3>
+<p style="font-size:26px;line-height:1.4;color:#4A5866">l2b09cc compiles them and sends back the I-code</p>
+</div>
+<div style="display:flex;justify-content:center"><x-shape kind="arrow-right" style="width:56px;height:28px;background:#1A6878"></x-shape></div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#FBFAF6;border:2px solid #16222D;border-radius:12px;padding:28px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:28px;color:#1A6878">4</p>
+<h3 style="font-size:36px;font-weight:600;color:#16222D">Report</h3>
+<p style="font-size:26px;line-height:1.4;color:#4A5866">Errors open the message window at the first one; ^N for the next</p>
+</div>
+</div>
+<p style="font-size:32px;line-height:1.4;color:#16222D">A procedure you did not change is not compiled again. ^R makes, then runs.</p>
+<aside>Demo: make a typo, ^B, the message window opens on the error, fix it, ^B says it loaded one procedure. Then ^R. Also worth showing: type a colon between statements and the error message says to use a backslash.</aside>
+</section>

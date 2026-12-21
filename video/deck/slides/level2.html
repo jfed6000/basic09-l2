@@ -1,0 +1,56 @@
+<section id="level2" data-transition="fade" style="background:#F3F0E8;color:#16222D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:28px;color:#1A6878;letter-spacing:2px">1 · WHAT BASIC09-L2 IS</p>
+<h2 style="font-size:72px;font-weight:600;line-height:1.15;color:#16222D">Built for Level 2</h2>
+</div>
+<div style="flex:1;display:flex;gap:96px">
+<div style="width:440px;display:flex;flex-direction:column;gap:12px">
+<h3 style="font-size:36px;font-weight:600;color:#16222D">Level 1 Basic09</h3>
+<p style="font-size:26px;color:#4A5866">One program, one 64K</p>
+<div style="flex:1;display:flex;flex-direction:column;border:2px solid #16222D;border-radius:12px;overflow:hidden">
+<div style="flex:1;display:flex;justify-content:center;padding:12px 24px;background:#D9D4C7"><p style="font-size:26px;color:#16222D">NitrOS-9</p></div>
+<div style="flex:1;display:flex;justify-content:center;padding:12px 24px;background:#E7E2D6;border-top:2px solid #16222D"><p style="font-size:26px;color:#16222D">Editor</p></div>
+<div style="flex:1;display:flex;justify-content:center;padding:12px 24px;background:#E7E2D6;border-top:2px solid #16222D"><p style="font-size:26px;color:#16222D">Compiler</p></div>
+<div style="flex:1;display:flex;justify-content:center;padding:12px 24px;background:#E7E2D6;border-top:2px solid #16222D"><p style="font-size:26px;color:#16222D">Runtime and debugger</p></div>
+<div style="flex:0.6;display:flex;justify-content:center;padding:12px 24px;background:#F2A33A;border-top:2px solid #16222D"><p style="font-size:26px;font-weight:600;color:#16222D">Your program: what is left</p></div>
+</div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px">
+<h3 style="font-size:36px;font-weight:600;color:#16222D">basic09-l2 on Level 2</h3>
+<p style="font-size:26px;color:#4A5866">Separate programs, each with its own 64K</p>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px">
+<div style="display:grid;grid-template-columns:300px 114px 300px 114px 300px;gap:12px 0;align-items:center">
+<div style="display:flex;flex-direction:column;gap:8px;background:#FBFAF6;border:2px solid #16222D;border-radius:12px;padding:24px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;font-weight:600;color:#16222D">basic09-l2</p>
+<p style="font-size:24px;color:#4A5866">Editor</p>
+<p style="align-self:start;font-size:24px;color:#FBFAF6;background:#1A6878;padding:4px 14px;border-radius:999px">own 64K</p>
+</div>
+<x-connector head="both" style="width:114px;color:#1A6878;border-width:3px"></x-connector>
+<div style="display:flex;flex-direction:column;gap:8px;background:#FBFAF6;border:2px solid #16222D;border-radius:12px;padding:24px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;font-weight:600;color:#16222D">l2b09run</p>
+<p style="font-size:24px;color:#4A5866">Runtime, debugger</p>
+<p style="align-self:start;font-size:24px;color:#FBFAF6;background:#1A6878;padding:4px 14px;border-radius:999px">own 64K</p>
+</div>
+<x-connector head="both" style="width:114px;color:#1A6878;border-width:3px"></x-connector>
+<div style="display:flex;flex-direction:column;gap:8px;background:#FBFAF6;border:2px solid #16222D;border-radius:12px;padding:24px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;font-weight:600;color:#16222D">l2b09cc</p>
+<p style="font-size:24px;color:#4A5866">Compiler</p>
+<p style="align-self:start;font-size:24px;color:#FBFAF6;background:#1A6878;padding:4px 14px;border-radius:999px">own 64K</p>
+</div>
+<div style="display:flex;justify-content:center"><x-shape kind="arrow-down" style="width:28px;height:40px;background:#1A6878"></x-shape></div>
+<div></div>
+<div></div>
+<div></div>
+<div></div>
+<div style="display:flex;flex-direction:column;gap:8px;background:#FBFAF6;border:2px solid #16222D;border-radius:12px;padding:24px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;font-weight:600;color:#16222D">l2b09help</p>
+<p style="font-size:24px;color:#4A5866">Help browser</p>
+<p style="align-self:start;font-size:24px;color:#FBFAF6;background:#1A6878;padding:4px 14px;border-radius:999px">own 64K</p>
+</div>
+</div>
+<p style="font-size:26px;color:#4A5866">The editor, runtime and compiler talk over pipes. F1 in the editor starts the help browser.</p>
+</div>
+</div>
+</div>
+<aside>Topic 1(b). Basic09 was designed for Level 1: the OS, the editor, the compiler and the runtime all share one 64K, and your program gets what is left. On Level 2 each process has its own 64K, so basic09-l2 is split into separate programs, and each one has room to grow. The block sizes are a schematic, not byte counts.</aside>
+</section>

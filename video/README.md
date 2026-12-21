@@ -7,10 +7,11 @@ The video is built from the slide deck, recorded clips of the program running, a
 | Path | What |
 |---|---|
 | `shotlist.txt` | The video, shot by shot. Edit it and rebuild. |
-| `slides.txt` | The deck's slide ids in deck order: page *n* of the PDF is the slide on line *n*. Update it when slides are added, removed or moved. |
+| `slides.txt` | The deck's slide ids in deck order: page *n* of the PDF is the slide on line *n*. Update it when slides are added, removed or moved, then `make deck`. |
 | `build.py` | The builder. |
 | `media/` | Recordings and the slides PDF. Not in git (`.gitignore`): they are large, and they belong to the recording, not the source. |
-| `media/slides.pdf` | The deck exported as PDF (Share ▸ Export ▸ PDF in the deck). Until it is there, each slide is a placeholder with its id. |
+| `deck/`, `deck.py` | The slides: `deck/slides/<id>.html`, one `<section>` each with its speaker notes in `<aside>`, and the two screenshots. `make deck` builds `build/video/basic09-l2-slides.html` (one self-contained file: arrow keys or click to move, `n` for the notes, `f` for full screen) and `media/slides.pdf`. Copied from the claude.ai deck on 2026-12-21; edit them here from now on. |
+| `media/slides.pdf` | The slides as a PDF, from `make deck`. Until it is there, each slide is a placeholder with its id. |
 | `media/clips/` | Clips recorded with OBS. |
 | `media/narration/` | Narration, one file per slide or run of slides (WAV, FLAC, MP3, ...). |
 

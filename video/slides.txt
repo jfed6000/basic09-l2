@@ -1,5 +1,5 @@
-# The deck's slides in order: page n of media/slides.pdf (the deck's PDF
-# export) is the slide on line n.  Keep this in step with the deck.
+# The slides in order: page n of media/slides.pdf (from `make deck`) is the
+# slide on line n, video/deck/slides/<id>.html.
 cover
 agenda
 div-1

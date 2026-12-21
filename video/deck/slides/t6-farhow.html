@@ -1,0 +1,33 @@
+<section id="t6-farhow" data-transition="fade" style="background:#F3F0E8;color:#16222D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:28px;color:#1A6878;letter-spacing:2px">6 · NEW FEATURES</p>
+<h2 style="font-size:72px;font-weight:600;line-height:1.15;color:#16222D">How a FAR array works</h2>
+</div>
+<div style="position:absolute;left:128px;top:300px;width:1664px;display:flex;align-items:center;gap:24px">
+<p style="flex:1;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:26px;line-height:1.4;color:#16222D;background:#FBFAF6;border:2px solid #16222D;border-radius:12px;padding:16px 24px">num(5000)</p>
+<x-shape kind="arrow-right" style="width:64px;height:32px;background:#1A6878"></x-shape>
+<p style="flex:1;font-size:26px;line-height:1.4;color:#16222D;background:#FBFAF6;border:2px solid #16222D;border-radius:12px;padding:16px 24px">1,484 REALs fit in one 8K block</p>
+<x-shape kind="arrow-right" style="width:64px;height:32px;background:#1A6878"></x-shape>
+<p style="flex:1;font-size:26px;line-height:1.4;color:#16222D;background:#FBFAF6;border:2px solid #16222D;border-radius:12px;padding:16px 24px">5000 ÷ 1,484 → block 3</p>
+<x-shape kind="arrow-right" style="width:64px;height:32px;background:#1A6878"></x-shape>
+<p style="flex:1;font-size:26px;line-height:1.4;color:#16222D;background:#F2A33A;border:2px solid #16222D;border-radius:12px;padding:16px 24px">Block 3 is mapped into the data window</p>
+</div>
+<p style="position:absolute;left:128px;top:450px;width:360px;font-size:26px;font-weight:600;color:#16222D">l2b09run’s 64K</p>
+<div style="position:absolute;left:128px;top:500px;width:360px;height:54px;display:flex;justify-content:center;align-items:center;background:#F2A33A;border:2px solid #16222D"><p style="font-size:24px;font-weight:600;color:#16222D">Data window (8K)</p></div>
+<div style="position:absolute;left:128px;top:554px;width:360px;height:54px;display:flex;justify-content:center;align-items:center;background:#E7E2D6;border:2px solid #16222D;border-top:none"><p style="font-size:24px;color:#4A5866">8K</p></div>
+<div style="position:absolute;left:128px;top:608px;width:360px;height:54px;display:flex;justify-content:center;align-items:center;background:#E7E2D6;border:2px solid #16222D;border-top:none"><p style="font-size:24px;color:#4A5866">8K</p></div>
+<div style="position:absolute;left:128px;top:662px;width:360px;height:54px;display:flex;justify-content:center;align-items:center;background:#E7E2D6;border:2px solid #16222D;border-top:none"><p style="font-size:24px;color:#4A5866">8K</p></div>
+<div style="position:absolute;left:128px;top:716px;width:360px;height:54px;display:flex;justify-content:center;align-items:center;background:#E7E2D6;border:2px solid #16222D;border-top:none"><p style="font-size:24px;color:#4A5866">8K</p></div>
+<div style="position:absolute;left:128px;top:770px;width:360px;height:54px;display:flex;justify-content:center;align-items:center;background:#E7E2D6;border:2px solid #16222D;border-top:none"><p style="font-size:24px;color:#4A5866">8K</p></div>
+<div style="position:absolute;left:128px;top:824px;width:360px;height:54px;display:flex;justify-content:center;align-items:center;background:#E7E2D6;border:2px solid #16222D;border-top:none"><p style="font-size:24px;color:#4A5866">8K</p></div>
+<div style="position:absolute;left:128px;top:878px;width:360px;height:54px;display:flex;justify-content:center;align-items:center;background:#E7E2D6;border:2px solid #16222D;border-top:none"><p style="font-size:24px;color:#4A5866">8K</p></div>
+<p style="position:absolute;left:760px;top:450px;width:952px;font-size:26px;font-weight:600;color:#16222D">Memory outside the 64K: the array’s blocks</p>
+<div style="position:absolute;left:760px;top:600px;width:220px;height:140px;display:flex;justify-content:center;align-items:center;background:#FBFAF6;border:2px solid #16222D;border-radius:12px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:26px;color:#16222D">block 0</p></div>
+<div style="position:absolute;left:1004px;top:600px;width:220px;height:140px;display:flex;justify-content:center;align-items:center;background:#FBFAF6;border:2px solid #16222D;border-radius:12px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:26px;color:#16222D">block 1</p></div>
+<div style="position:absolute;left:1248px;top:600px;width:220px;height:140px;display:flex;justify-content:center;align-items:center;background:#FBFAF6;border:2px solid #16222D;border-radius:12px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:26px;color:#16222D">block 2</p></div>
+<div style="position:absolute;left:1492px;top:600px;width:220px;height:140px;display:flex;justify-content:center;align-items:center;background:#F2A33A;border:2px solid #16222D;border-radius:12px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:26px;font-weight:600;color:#16222D">block 3</p></div>
+<div style="position:absolute;left:760px;top:776px;width:952px;height:96px;display:flex;justify-content:center;align-items:center;border:2px dashed #4A5866;border-radius:12px"><p style="font-size:26px;color:#4A5866">… up to 255 blocks per array</p></div>
+<x-connector x1="1602" y1="600" x2="488" y2="527" route="vh" head="end" style="color:#1A6878;border-width:4px"></x-connector>
+<p style="position:absolute;left:760px;top:896px;width:952px;font-size:26px;color:#4A5866">Allocated on first use, freed when the procedure returns.</p>
+<aside>The 6809 can only address 64K, but the Wildbits has far more RAM, and NitrOS-9 Level 2 works in 8K blocks. A FAR array keeps its elements in blocks of their own, outside the program's 64K. On each access l2b09run works out which block holds the element and maps that block into one 8K data window, normally the top slot. Staying in the same block is as fast as a normal array; switching blocks costs two system calls, so loop through FAR arrays in order (for grid(x,y), x in the inner loop).</aside>
+</section>

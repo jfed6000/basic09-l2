@@ -1,0 +1,33 @@
+<section id="t6-defuse" data-transition="fade" style="background:#F3F0E8;color:#16222D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:28px;color:#1A6878;letter-spacing:2px">6 · NEW FEATURES</p>
+<h2 style="font-size:72px;font-weight:600;line-height:1.15;color:#16222D">DEFUSE / USE: declare once</h2>
+</div>
+<div style="display:grid;grid-template-columns:640px 1fr;gap:80px;align-items:center">
+<div style="display:flex;flex-direction:column;background:#13202B;border-radius:16px;padding:36px 40px">
+<div data-text style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:26px;line-height:1.45;color:#EEF1F3">
+<p><span style="color:#F2A33A">DEFUSE</span> shapes</p>
+<p><span style="color:#F2A33A">TYPE</span> pt=x,y:<span style="color:#F2A33A">REAL</span></p>
+<p><span style="color:#F2A33A">TYPE</span> box=corner:pt; w,h:<span style="color:#F2A33A">REAL</span></p>
+<p><span style="color:#F2A33A">END DEFUSE</span></p>
+<p>&#160;</p>
+<p><span style="color:#F2A33A">PROCEDURE</span> main</p>
+<p><span style="color:#F2A33A">USE</span> shapes</p>
+<p><span style="color:#F2A33A">DIM</span> p:pt</p>
+<p><span style="color:#F2A33A">RUN</span> show(p)</p>
+<p>&#160;</p>
+<p><span style="color:#F2A33A">PROCEDURE</span> show</p>
+<p><span style="color:#F2A33A">USE</span> shapes</p>
+<p><span style="color:#F2A33A">PARAM</span> q:pt</p>
+</div>
+</div>
+<ul style="font-size:28px;line-height:1.4;color:#4A5866">
+<li>Basic09 has no globals: every procedure that shares a record repeats its TYPE lines</li>
+<li>Write them once, in a DEFUSE block</li>
+<li><b>USE shapes</b> brings them in; Make sends the lines to the compiler</li>
+<li>Change the block, and every procedure that uses it is sent again</li>
+<li>It is all in the editor: the compiler sees plain Basic09</li>
+</ul>
+</div>
+<aside>DEFUSE blocks can hold TYPE and PARAM lines. A procedure may have several USE lines. Pretty print keeps your USE lines as you wrote them and only sets the case of their keywords.</aside>
+</section>

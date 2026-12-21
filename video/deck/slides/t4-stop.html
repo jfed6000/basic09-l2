@@ -1,0 +1,33 @@
+<section id="t4-stop" data-transition="fade" style="background:#F3F0E8;color:#16222D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:28px;color:#1A6878;letter-spacing:2px">4 · RUNNING AND DEBUGGING</p>
+<h2 style="font-size:72px;font-weight:600;line-height:1.15;color:#16222D">What happens at a stop</h2>
+</div>
+<div style="display:grid;grid-template-columns:350px 88px 350px 88px 350px 88px 350px;align-items:center">
+<div style="display:flex;flex-direction:column;gap:12px;background:#FBFAF6;border:2px solid #16222D;border-radius:12px;padding:28px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:28px;color:#1A6878">1</p>
+<h3 style="font-size:36px;font-weight:600;color:#16222D">It stops</h3>
+<p style="font-size:26px;line-height:1.4;color:#4A5866">At a breakpoint, a PAUSE, BREAK or an error</p>
+</div>
+<div style="display:flex;justify-content:center"><x-shape kind="arrow-right" style="width:56px;height:28px;background:#1A6878"></x-shape></div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#FBFAF6;border:2px solid #16222D;border-radius:12px;padding:28px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:28px;color:#1A6878">2</p>
+<h3 style="font-size:36px;font-weight:600;color:#16222D">l2b09run reports</h3>
+<p style="font-size:26px;line-height:1.4;color:#4A5866">%DEBUG with the procedure, line and statement</p>
+</div>
+<div style="display:flex;justify-content:center"><x-shape kind="arrow-right" style="width:56px;height:28px;background:#1A6878"></x-shape></div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#FBFAF6;border:2px solid #16222D;border-radius:12px;padding:28px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:28px;color:#1A6878">3</p>
+<h3 style="font-size:36px;font-weight:600;color:#16222D">The editor shows it</h3>
+<p style="font-size:26px;line-height:1.4;color:#4A5866">The statement turns red, the cursor goes there, watches update</p>
+</div>
+<div style="display:flex;justify-content:center"><x-shape kind="arrow-right" style="width:56px;height:28px;background:#1A6878"></x-shape></div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#FBFAF6;border:2px solid #16222D;border-radius:12px;padding:28px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:28px;color:#1A6878">4</p>
+<h3 style="font-size:36px;font-weight:600;color:#16222D">You carry on</h3>
+<p style="font-size:26px;line-height:1.4;color:#4A5866">F7 or F8 to step, ^R to continue, ^P to reset</p>
+</div>
+</div>
+<p style="font-size:32px;line-height:1.4;color:#16222D">The debugger is Basic09’s own, in l2b09run; the editor gives it a screen.</p>
+<aside>Behind the demo: the program stops inside l2b09run, which sends one line to the editor naming the procedure, line and statement. The editor finds that line in your text and highlights just that statement, even on a line with several statements.</aside>
+</section>

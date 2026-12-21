@@ -1,0 +1,42 @@
+<section id="t3-pipes" data-transition="fade" style="background:#F3F0E8;color:#16222D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:28px;color:#1A6878;letter-spacing:2px">3 · EDITOR, COMPILER AND RUNTIME</p>
+<h2 style="font-size:72px;font-weight:600;line-height:1.15;color:#16222D">Three programs, two pairs of pipes</h2>
+</div>
+<div style="display:grid;grid-template-columns:360px 292px 360px 292px 360px;gap:12px 0;align-items:center">
+<div></div>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;line-height:1.4;text-align:center;color:#1A6878">load, run, step →<br>← errors, stops</p>
+<div></div>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;line-height:1.4;text-align:center;color:#1A6878">load &lt;file&gt; →<br>← procedures</p>
+<div></div>
+<div style="display:flex;flex-direction:column;gap:8px;background:#FBFAF6;border:2px solid #16222D;border-radius:12px;padding:28px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;font-weight:600;color:#16222D">basic09-l2</p>
+<p style="font-size:26px;line-height:1.4;color:#4A5866">The editor: your text, the menus, Make</p>
+</div>
+<x-connector head="both" style="width:292px;color:#1A6878;border-width:3px"></x-connector>
+<div style="display:flex;flex-direction:column;gap:8px;background:#FBFAF6;border:2px solid #16222D;border-radius:12px;padding:28px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;font-weight:600;color:#16222D">l2b09run</p>
+<p style="font-size:26px;line-height:1.4;color:#4A5866">Runs and debugs your program</p>
+</div>
+<x-connector head="both" style="width:292px;color:#1A6878;border-width:3px"></x-connector>
+<div style="display:flex;flex-direction:column;gap:8px;background:#FBFAF6;border:2px solid #16222D;border-radius:12px;padding:28px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;font-weight:600;color:#16222D">l2b09cc</p>
+<p style="font-size:26px;line-height:1.4;color:#4A5866">Compiles procedures to I-code</p>
+</div>
+<div></div>
+<div></div>
+<div style="display:flex;justify-content:center"><x-shape kind="arrow-down" style="width:28px;height:48px;background:#1A6878"></x-shape></div>
+<div></div>
+<div></div>
+<div></div>
+<div></div>
+<div style="display:flex;flex-direction:column;gap:8px;background:#13202B;border:2px solid #13202B;border-radius:12px;padding:28px">
+<p style="font-size:30px;font-weight:600;color:#EEF1F3">Program window</p>
+<p style="font-size:26px;line-height:1.4;color:#A9BBC8">Your program’s own screen for PRINT and INPUT</p>
+</div>
+<div></div>
+<div></div>
+</div>
+<p style="font-size:28px;line-height:1.4;color:#4A5866">The first Make starts l2b09run; its first load starts l2b09cc. Both keep running until you quit.</p>
+<aside>The editor never compiles or runs anything itself. It sends text commands down a pipe to l2b09run and reads events back (compile errors, debugger stops, ready). l2b09run hands the compiling to l2b09cc over a second pair of pipes and gets finished procedures back. The program writes to its own window, so its output never mixes with the editor's screen.</aside>
+</section>

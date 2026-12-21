@@ -1,0 +1,27 @@
+<section id="t6-far" data-transition="fade" style="background:#F3F0E8;color:#16222D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:28px;color:#1A6878;letter-spacing:2px">6 · NEW FEATURES</p>
+<h2 style="font-size:72px;font-weight:600;line-height:1.15;color:#16222D">FAR arrays: past 64K</h2>
+</div>
+<div style="display:grid;grid-template-columns:720px 1fr;gap:80px;align-items:center">
+<div style="display:flex;flex-direction:column;gap:20px;background:#13202B;border-radius:16px;padding:40px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#A9BBC8">fardemo.b09</p>
+<div data-text style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:28px;line-height:1.5;color:#EEF1F3">
+<p><span style="color:#F2A33A">DIM</span> num(20000):<span style="color:#F2A33A">FAR REAL</span></p>
+<p><span style="color:#F2A33A">DIM</span> grid(320,240):<span style="color:#F2A33A">FAR BYTE</span></p>
+<p><span style="color:#F2A33A">DIM</span> i:<span style="color:#F2A33A">INTEGER</span></p>
+<p><span style="color:#F2A33A">FOR</span> i:=1 <span style="color:#F2A33A">TO</span> 20000</p>
+<p>  num(i):=i</p>
+<p><span style="color:#F2A33A">NEXT</span> i</p>
+</div>
+</div>
+<ul style="font-size:28px;line-height:1.4;color:#4A5866">
+<li><b>FAR</b> after the colon; the rest of the code is unchanged</li>
+<li>20,000 REALs are 100,000 bytes, more than all of 64K</li>
+<li>Elements live in 8K blocks outside the 64K, mapped in one at a time</li>
+<li>Freed when the procedure returns</li>
+<li>Packed programs run under runb-l2</li>
+</ul>
+</div>
+<aside>Demo: run fardemo. It fills 20,000 REALs and prints the sum, 200010000, then fills a 320 by 240 byte grid (76,800 bytes) and checks it: 0 errors. Any element type works, up to three dimensions.</aside>
+</section>
