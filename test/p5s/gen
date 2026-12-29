@@ -56,8 +56,9 @@ f2                          # pretty print every procedure
 ^b                          # up to date: nothing is sent
 ^s ^q
 '''
-# Make sends the TYPE text with main and show; LIST shows the joined
-# lines
+# Make sends the blocks with main and show, l2b09cc joins the TYPE text
+# into the USE lines, and LIST shows them as the USE lines (since
+# 2026-12-29)
 log = r'''# -t=/dd/l2b09/term.out
 < l2basic09 runtime; Basic09 copyright 1980 Motorola and Microware
 
@@ -77,20 +78,20 @@ log = r'''# -t=/dd/l2b09/term.out
 < %READY
 > list main
 < PROCEDURE main
-<  0000      TYPE pt=x,z,y:REAL \(* USE shapes
-<  0020      DIM p:pt
-<  0029      p.x=1.5
-<  0038      p.y=2
-<  0044      PRINT "size="; SIZE(p)
-<  0053      RUN show(p)
-<  005D      END 
+<  0000      USE shapes
+<  0021      DIM p:pt
+<  002A      p.x=1.5
+<  0039      p.y=2
+<  0045      PRINT "size="; SIZE(p)
+<  0054      RUN show(p)
+<  005E      END 
 < %READY
 > list show
 < PROCEDURE show
-<  0000      TYPE pt=x,z,y:REAL \(* use shapes
-<  0020      PARAM q:pt \(* USE sparm
-<  0035      PRINT "x="; q.x; " y="; q.y
-<  004F      END 
+<  0000      use shapes
+<  0024      USE sparm
+<  003A      PRINT "x="; q.x; " y="; q.y
+<  0054      END 
 < %READY
 > bye
 '''

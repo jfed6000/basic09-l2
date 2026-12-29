@@ -1,9 +1,11 @@
-ctl.out   <  0000      TYPE pt=x,y:REAL \(* USE shapes
-ctl.out   <  001C      DIM p:pt
-ctl.out   <  0000      TYPE pt=x,y:REAL \(* use shapes
-ctl.out   <  001C      PARAM q:pt \(* USE sparm
+ctl.out   <  0000      USE shapes
+ctl.out   <  001D      DIM p:pt
+ctl.out   <  0000      use shapes
+ctl.out   <  0020      USE sparm
 ctl.out   < %CERR 27 other 1
 ctl.out   < %CERR 27 other 2
 ctl.out   <  001B      PRINT "other"
 term.out  size=10
 term.out  x=1.5 y=2
+saved.b09 PARAM q:pt \(* !USE sparm
+saved.b09 TYPE pt=x,y:REAL \(* !   use shapes

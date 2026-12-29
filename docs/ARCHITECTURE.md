@@ -329,6 +329,7 @@ Pascal's approach is not being copied. OS-9 Pascal swaps P-code from disk, which
   - **Blocks in Make's table:** a block is an entry with `PF.DEF`, so it gets a signature, and `mk_uses` sends its users when it changes. Everything that walks the table skips blocks: the write, `kill`, Run's first procedure, breakpoints, pretty print. Pretty print now finds a procedure's end by walking its lines (`ln_next` stops at `PROCEDURE` and `DEFUSE`), not by the next entry's line.
   - **Pretty print** puts the user's `USE` line back in place of `LIST`'s joined line (`pp_use`).
   - `make p5stest`. `basic09-l2` went from 22,340 to 23,187 bytes (847; 1,389 left below 24,576).
+  - **Moved into the compiler (2026-12-29),** so that another editor can send a file as it is: `l2b09cc` keeps a file's blocks and joins its `USE` lines as it loads it (`L2LDLN`; COMPILER.md, "DEFUSE and USE"), now with `(*!`, and `LIST` in `l2b09run` shows such a line as the `USE` line (`DCUSE`); `SAVE` keeps the joined line. A plug-in module (`l2b09pp`) was considered and left for later: at `#40k` `l2b09cc` has no free slot to link one. The editor dropped `mk_wuse`/`mk_types` (-317 bytes, 23,986); `l2b09cc` +562 (23,764, 44 below 23,808); `l2b09run` +63 (19,687). `make p8ftest`.
   - Still open: the editor could also add or check `PARAM g:ctx`.
 
 - **Named labels and `SUB...ENDSUB` (idea 2026-10-14; parked).** GOTO, GOSUB, ON...GOTO/GOSUB and ON ERROR GOTO take only line numbers.

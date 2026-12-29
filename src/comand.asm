@@ -1684,11 +1684,12 @@ PRCLI9 rts RETURN to user
 *     lines in it are left out.  The block, and the lines after it up
 *     to the next PROCEDURE or DEFUSE line, are not compiled: a DEFUSE
 *     line ends the procedure before it.
-*   - "USE <name>": the line becomes the block's text, then "(* " and
-*     the line itself, so that one source line stays one I-Code line.
+*   - "USE <name>": the line becomes the block's text, then "(*!" and
+*     the line itself, so that one source line stays one I-Code line;
+*     LIST shows it as the line (DCUSE in editor).
 *     An unknown name leaves the line as it is (an error).
-*   The same text the editor sent before 2026-12-29 (docs/EDITOR.md),
-*   so the I-Code is the same.
+*   The editor sent the same text, with "(* ", before 2026-12-29
+*   (docs/EDITOR.md).
 * Returns as INLINE: carry (B = error), or (Y)=the line
 
 L2LDLN bsr INLINE
@@ -1877,7 +1878,7 @@ L2SKP lbsr INLINE
  bne L2SKP
  lbra L2LDOK
 
-* L2USE: "USE <name>", (Y)=the name: the block's text, "(* ", the line
+* L2USE: "USE <name>", (Y)=the name: the block's text, "(*!", the line
 L2USE lbsr L2DUB find the block
  ldd ,X
  leau D,X (U)=the end of the blocks
@@ -1949,7 +1950,7 @@ L2USA lda ,X+
  bra L2USA
 L2USB ldd #'(*256+'*
  std ,Y++
- lda #$20 (space)
+ lda #'! (the mark the decompiler lists as the line)
  sta ,Y
  leas 5,S
  lbra L2LDOK

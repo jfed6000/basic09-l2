@@ -105,7 +105,7 @@ g.score:=g.score+1
 A block is not a procedure: it is not compiled, Run does not start it, and breakpoints and pretty print leave it as written. Make sends the blocks and the procedures as they are, and the compiler reads each `USE` line as the block's lines, joined with backslashes into one line, followed by the `USE` line as a comment:
 
 ```
-USE game          becomes     TYPE state=score,lives:INTEGER \ (* USE game
+USE game          becomes     TYPE state=score,lives:INTEGER \ (*!USE game
 ```
 
 So the compiler sees ordinary Basic09, and every source line is still one line of compiled code. Line numbers, error messages, breakpoints and debugger stops all stay on the lines you wrote. An error in the types shows on the `USE` line.

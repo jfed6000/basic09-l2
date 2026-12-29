@@ -8,6 +8,10 @@ send list main
 expect %READY
 send list show
 expect %READY
+* LIST shows the USE lines (DCUSE), but SAVE writes the joined lines, so
+* the file loads with no DEFUSE blocks
+send save* saved.b09 main show
+expect %READY
 send run main
 expect %READY
 * blocks last for one file: here shapes is unknown, and so is nothere
