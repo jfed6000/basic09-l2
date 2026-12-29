@@ -1,0 +1,6 @@
+* l2basic09: l2b09cc does DEFUSE and USE, so any editor can send its file as it is
+-x
+chd /dd/l2b09
+load /dd/l2b09/l2b09run
+echo >term.out
+/dd/l2b09/l2b09ctl <script.ctl >ctl.out >>ctl.err

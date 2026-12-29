@@ -71,7 +71,7 @@ Send one command per line, ending with CR.
     - A line that never runs (`DIM`, `PARAM`, `TYPE`) never stops the program. With `-b` (banking) breakpoints work the same.
   - **Errors in `print`/`let`:** a statement that does not compile prints it with a `^` and `ERROR #<n>`. One that fails while it runs (a subscript out of range) prints `ERROR #<n>` and sends a `%ERROR` event for line 1 of the current procedure. Either way the `%DEBUG` that follows means the program is still stopped where it was.
 
-**Incremental reload.** Compiling is slow: 937 lines take about 20 s at 6.29 MHz. So keep one `l2b09run` running and `load` a file holding only the procedures that changed; a loaded procedure replaces the one with the same name. Send `kill <proc>` for a procedure deleted in the editor.
+**Incremental reload.** Compiling is slow: 937 lines take about 20 s at 6.29 MHz. So keep one `l2b09run` running and `load` a file holding only the procedures that changed; a loaded procedure replaces the one with the same name. Send `kill <proc>` for a procedure deleted in the editor. A file may hold basic09-l2's `DEFUSE` blocks and `USE` lines; the blocks count for that file only, so put the ones its procedures use at its start ([COMPILER.md](COMPILER.md), "DEFUSE and USE").
 
 **PACK modifies the workspace.** PACK strips the loaded procedures (REM, DIM, names), so a second `pack*` fails with error 51. That is stock Basic09 behaviour. Reload the source before packing again.
 

@@ -97,12 +97,12 @@ g.score:=g.score+1
 | A block's name must not be a procedure's name.
 | `USE` goes on a line of its own, before the `DIM` and `PARAM` lines that need the types. A procedure can have several.
 
-> The editor's feature
-> Only the editor knows `DEFUSE` and `USE`; the compiler sees plain Basic09 (Section 6.5). So a packed program runs under stock RunB, but a source file that uses them needs basic09-l2 to load it.
+> basic09-l2's feature
+> The compiler turns `DEFUSE` and `USE` into plain Basic09 as it loads the file (Section 6.5). So a packed program runs under stock RunB, but a source file that uses them needs basic09-l2 to load it: the editor, `l2b09run` from the shell, or another editor that sends the file as it is.
 
 ## 6.5 How DEFUSE works
 
-A block is not a procedure: Make does not send it, Run does not start it, and breakpoints and pretty print leave it as written. Instead, Make sends each `USE` line as the block's lines, joined with backslashes into one line, followed by the `USE` line as a comment:
+A block is not a procedure: it is not compiled, Run does not start it, and breakpoints and pretty print leave it as written. Make sends the blocks and the procedures as they are, and the compiler reads each `USE` line as the block's lines, joined with backslashes into one line, followed by the `USE` line as a comment:
 
 ```
 USE game          becomes     TYPE state=score,lives:INTEGER \ (* USE game
@@ -112,7 +112,7 @@ So the compiler sees ordinary Basic09, and every source line is still one line o
 
 | When | Make
 | a block changes, or is deleted | sends again every procedure that uses it
-| a `USE` names no block | sends the line as it is; the compiler reports it
+| a `USE` names no block | the compiler reports it on that line
 | the joined text is over 200 characters | cuts it there: put the rest in a second block, with its own `USE` line
 
 Pretty print keeps your `USE` lines as you wrote them, and in a block it only sets the case of the keywords.

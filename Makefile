@@ -55,7 +55,7 @@ PLATAS   = $(AS) -Dwildbits=1 -Djr2 -DNOS9VER=0 -DNOS9MAJ=0 -DNOS9MIN=0 \
 PIPEMODS = $(BUILD)/pipeman $(BUILD)/pipeman_named $(BUILD)/piper $(BUILD)/pipe
 
 .NOTPARALLEL:
-.PHONY: all subs l2b09 tools pipes langcheck shots video deck promo promorec manual k2img jr2img p1test p2test p3test p4test p5atest p5btest p5ctest p5dtest p5etest p5ftest p5gtest p5htest p5itest p5jtest p5ktest p5ltest p5mtest p5ntest p5otest p5ptest p5qtest p5rtest p5stest p5ttest p5utest p5vtest p5wtest p5xtest p5ytest p5ztest p5aatest p6test p7test p8atest p8btest p8ctest p8dtest p8etest p9atest p9btest loadtime clean k2main jr2main main mainsrc
+.PHONY: all subs l2b09 tools pipes langcheck shots video deck promo promorec manual k2img jr2img p1test p2test p3test p4test p5atest p5btest p5ctest p5dtest p5etest p5ftest p5gtest p5htest p5itest p5jtest p5ktest p5ltest p5mtest p5ntest p5otest p5ptest p5qtest p5rtest p5stest p5ttest p5utest p5vtest p5wtest p5xtest p5ytest p5ztest p5aatest p6test p7test p8atest p8btest p8ctest p8dtest p8etest p8ftest p9atest p9btest loadtime clean k2main jr2main main mainsrc
 
 all: subs l2b09 tools
 
@@ -278,6 +278,11 @@ p9btest: l2b09 pipes $(BASEIMG)
 p8etest: l2b09 tools pipes $(BASEIMG)
 	tools/emu-wildbits.sh test/p8e
 	@! grep -a '^< ERROR\|^< %ERROR' build/emu/p8e/ctl.out || { echo "p8e: FAILED (an error for the break)"; exit 1; }
+
+# l2b09cc does DEFUSE and USE: a file with them loads with no editor
+p8ftest: l2b09 tools pipes $(BASEIMG)
+	tools/emu-wildbits.sh test/p8f
+	@! grep -a 'not compiled\|^< %CERR.* main\|^< %CERR.* show\|^< %BERR' build/emu/p8f/ctl.out || { echo "p8f: FAILED (a block or USE line compiled as it is)"; exit 1; }
 
 # Benchmark: time l2b09run compiling the 937-line startrek sample
 loadtime: l2b09 $(BASEIMG)

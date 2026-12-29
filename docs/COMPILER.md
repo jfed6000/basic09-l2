@@ -145,6 +145,17 @@ Details:
 - **RUN of an external (packed) module with arguments** (fixed 2026-10-20): the compiler did not know the module and refused the arguments (error 51). `CCPRM` now uses a stand-in header holding the name, since the binder only marks errors in it; `make p8dtest` runs a PACKed module with constants and expressions.
 - **Room:** `l2b09run` has 4,331 bytes left below 23,808 (5,099 below 24,576), for step 5.
 
+## DEFUSE and USE
+
+basic09-l2's shared declarations ([EDITOR.md](EDITOR.md), "Shared declarations") are done by `l2b09cc` while it loads a file (`L2LDLN` in `src/comand.asm`, which LOAD calls for each line), so that any editor, `l2b09ctl` or the shell can send a file with them as it is. Moved from the editor on 2026-12-29.
+
+- **A block,** `DEFUSE <name>` to `END DEFUSE` (any case, spaces before the words), is kept for the rest of the file: its `TYPE` and `PARAM` lines, each without its comment and the spaces and backslash in front of that, followed by ` \ `, at most 200 bytes (`L2DUTX`). Other lines in it, such as a `DIM`, are left out. The block, and the lines after it up to the next `PROCEDURE` or `DEFUSE` line, are not compiled: a `DEFUSE` line ends the procedure before it, and a file may start with blocks.
+- **A `USE <name>` line** becomes the block's text, then `(* ` and the line itself, so one source line stays one I-Code line; the I-Code is what the editor sent before. A name with no block in the file leaves the line as it is: error 27 on that line.
+- **Blocks last for one file.** Each LOAD starts with none, so a file must hold the blocks its procedures use, and a block deleted from the text cannot linger. The editor writes every block at the start of each load file.
+- **Where they are kept:** a 1K area (`L2DUSZ`) between the directory and the symbol index (`b09defs`): the bytes used, then per block its name in capitals (30 characters at most) ending in 0 and its text ending in a carriage return. That holds at least four blocks of the longest kind; a block that does not fit is left out, and its `USE` lines are errors. The area takes 1K of `l2b09cc`'s workspace.
+- **Cost:** 562 bytes of code; `l2b09cc` is 23,764 bytes, 44 below the 23,808 at which `F$Link` keeps a module out of slot 7.
+- **Test:** `make p8ftest` loads a file with blocks before, between and after procedures through `l2b09ctl` (no editor), lists the procedures and runs them, and loads a second file whose `USE` lines have no block. `make p5stest` does the same through the editor.
+
 ## Steps
 
 1. **Build `l2b09cc`** from the same sources. Done 2026-10-20 (above).
