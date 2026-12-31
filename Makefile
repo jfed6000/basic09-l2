@@ -87,11 +87,9 @@ $(BUILD)/runb-l2: $(DEPS) | $(BUILD)
 # Stock RunB (nitros9-languages basic09/runb_6809, with the hash Level 1
 # images pin): the image's runb is runb-l2 since nitros9 a9338073, so p1 and
 # p4 install this one as CMDS/runb
-# Two values: f3e1e771 since nitros9-languages#34 and nitros9#563 (the error
-# 11 fix, merged 2026-12-31), and 20ff5a99 before them, for a languages clone
-# not yet updated; drop the old one once the clones have #34
-STOCKRUNB_SHA256 = f3e1e77125c5bbd70e5db92b4a2de463415519e8d9ecc5d8e22d2b57f32db778 \
-		   20ff5a997ec0e55f6aec1e37d92be49062d6c35a66e4b5404d9e680fc0783bbb
+# f3e1e771 since nitros9-languages#34 and nitros9#563 (the error 11 fix,
+# 2026-12-31; 20ff5a99 before)
+STOCKRUNB_SHA256 = f3e1e77125c5bbd70e5db92b4a2de463415519e8d9ecc5d8e22d2b57f32db778
 $(BUILD)/runb-stock: $(MAINSRC)/nitros9-languages.head | $(BUILD)
 	$(MAKE) -C $(MAINSRC)/nitros9-languages/basic09 NITROS9DIR=$(MAINSRC)/nitros9 runb_6809
 	cp $(MAINSRC)/nitros9-languages/basic09/runb_6809 $@
