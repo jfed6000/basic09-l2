@@ -1,0 +1,11 @@
+* l2basic09: extra text after a statement is error 11 (Excessive Verbage),
+* not a number from the direct page (compil's EREVRB had no #; found by
+* Mark Murray, nitros9project/nitros9-languages#34)
+-x
+chd /dd/l2b09
+/dd/l2b09/l2b09run <p8g.cmds >cmd.out >>cmd.err
+/dd/l2b09/l2b09run <p8gb.cmds >cmdb.out >>cmdb.err
+load /dd/l2b09/goodpk
+/dd/l2b09/runb-l2 good(2) >r1.out >>r1.err
+/dd/l2b09/runb-l2 good 5 >r2.out >>r2.err
+echo == done

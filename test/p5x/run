@@ -1,5 +1,5 @@
 * l2basic09: a compile error at a ":" between statements gets a hint
-* (Basic09 separates them with "\"; stock calls it Missing DO)
+* (Basic09 separates them with "\"; it is error 11, Excessive Verbage)
 -x
 chd /dd/l2b09
 load /dd/l2b09/l2b09run

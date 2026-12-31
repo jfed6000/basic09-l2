@@ -1,0 +1,1 @@
+PROCEDURE goodPARAM n:INTEGERPRINT "good "; nEND

@@ -1,0 +1,5 @@
+cmd.err   %CERR 11 p8gbad 2
+cmdb.out  good 1
+cmdb.err  ERROR #011
+r1.out    good 2
+r2.err    ERROR #011
