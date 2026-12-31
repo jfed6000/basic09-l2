@@ -9,3 +9,10 @@ term.out  size=10
 term.out  x=1.5 y=2
 saved.b09 PARAM q:pt \(* !USE sparm
 saved.b09 TYPE pt=x,y:REAL \(* !   use shapes
+ctl.out   <  0007      total=5 \(* !!! do not change
+ctl.out   <  0022      PRINT total \(* !!! do not change
+ctl.out   <  003B      (* !USE open
+ctl.out   <  0047      TYPE q=a:INTEGER \(* !important
+ctl.out   < %CERR 69 one 1
+term.out  TWO
+ctl.out   < %CERR 13 room 3

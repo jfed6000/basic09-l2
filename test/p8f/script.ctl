@@ -19,4 +19,17 @@ send load p8fb.b09
 expect %READY
 send list other
 expect %READY
+* a comment that starts with "!" lists as written (not as a USE line);
+* a block with no END DEFUSE ends at the next PROCEDURE line, and its
+* USE line is error 69 (nitros9-languages#33)
+send load p8fc.b09
+expect %READY
+send list bang
+expect %READY
+send run two
+expect %READY
+* 16 blocks of 130 bytes: 13 fit in the 2K, and a USE of one left out
+* is error 13 (not 32: Make would grow the workspace for that)
+send load p8fd.b09
+expect %READY
 send bye

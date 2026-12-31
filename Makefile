@@ -282,7 +282,7 @@ p8etest: l2b09 tools pipes $(BASEIMG)
 # l2b09cc does DEFUSE and USE: a file with them loads with no editor
 p8ftest: l2b09 tools pipes $(BASEIMG)
 	tools/emu-wildbits.sh test/p8f
-	@! grep -a 'not compiled\|^< %CERR.* main\|^< %CERR.* show\|^< %BERR\|TYPE pt' build/emu/p8f/ctl.out || { echo "p8f: FAILED (a block or USE line compiled as it is)"; exit 1; }
+	@! grep -a 'not compiled\|^< %CERR.* main\|^< %CERR.* show\|^< %BERR\|TYPE pt\|^< %CERR.* room [12]\|^< %CERR.* two' build/emu/p8f/ctl.out || { echo "p8f: FAILED (a block or USE line compiled as it is)"; exit 1; }
 
 # Extra text after a statement is error 11 (compil's EREVRB; nitros9-languages#34)
 p8gtest: l2b09 pipes $(BASEIMG)

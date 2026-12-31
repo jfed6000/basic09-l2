@@ -112,7 +112,9 @@ So the compiler sees ordinary Basic09, and every source line is still one line o
 
 | When | Make
 | a block changes, or is deleted | sends again every procedure that uses it
-| a `USE` names no block | the compiler reports it on that line
+| a `USE` names no block | the compiler reports it on that line (error 27)
+| a block has no `END DEFUSE` | the block ends at the next `PROCEDURE` or `DEFUSE` line, and each `USE` of it is error 69
 | the joined text is over 200 characters | cuts it there: put the rest in a second block, with its own `USE` line
+| a file's blocks pass 2K (about 13 blocks of 130 characters) | the blocks that do not fit are left out, and a `USE` of one is error 13: put blocks that only some programs need in their own files
 
 Pretty print keeps your `USE` lines as you wrote them, and in a block it only sets the case of the keywords.

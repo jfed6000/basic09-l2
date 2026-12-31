@@ -1,0 +1,1 @@
+PROCEDURE bangDIM total:INTEGERtotal=5 \ (* !!! do not changePRINT total \ (* !!! do not change(* !USE openTYPE q=a:INTEGER \ (* !importantENDDEFUSE openTYPE pt=x,y:INTEGERPROCEDURE oneUSE openPRINT "ONE"ENDPROCEDURE twoPRINT "TWO"END
